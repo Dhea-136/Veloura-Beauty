@@ -1,0 +1,380 @@
+/* ==========================================================================
+   VELOURA - LAYOUT & UKURAN SERAGAM (dimuat terakhir di semua halaman toko)
+   Skala: teks isi 15px · judul bagian 30px · judul hero clamp(38-56px)
+   Warna ikon & aksen: --ico (#c84f70). Header dan footer dibuat oleh layout.js.
+   ========================================================================== */
+
+:root {
+    --ico: #c84f70;
+    --ico-bg: rgba(255, 255, 255, 0.7);
+    --ico-border: rgba(200, 79, 112, 0.2);
+    --hero-tint: #f3dad6;
+}
+
+body { font-size: 15px; }
+
+/* ---------- Ticker ---------- */
+.ticker-bar { height: 34px; font-size: 12.5px; font-weight: 500; }
+.ticker-track span { padding-right: 80px; }
+.code-tag { padding: 2px 10px; font-size: 12px; }
+
+/* ---------- Header / navbar (lebih ringkas) ---------- */
+.site-header {
+    height: 64px !important;
+    min-height: 0 !important;
+    padding: 0 5% !important;
+    gap: 24px;
+    background: rgba(246, 224, 220, 0.86) !important;
+    border-bottom: 1px solid rgba(200, 79, 112, 0.12) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.site-header .brand-logo { gap: 10px; }
+.site-header .logo-icon { width: 34px !important; height: 34px !important; }
+.site-header .brand-name { font-size: 20px !important; font-weight: 700; letter-spacing: 3.5px !important; }
+
+.site-header .nav-menu ul { gap: 30px !important; }
+.site-header .nav-link { font-size: 12.5px !important; letter-spacing: 0.9px !important; padding: 4px 0 !important; }
+
+.site-header .header-actions { gap: 10px !important; }
+
+/* Semua tombol ikon (cari, wishlist, keranjang, akun) memakai gaya yang sama di semua halaman */
+.site-header .header-icon-btn,
+.site-header .user-menu-btn {
+    position: relative;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 36px !important;
+    height: 36px !important;
+    padding: 0;
+    border-radius: 50% !important;
+    background: var(--ico-bg) !important;
+    border: 1px solid var(--ico-border) !important;
+    color: var(--ico) !important;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.site-header .header-icon-btn:hover,
+.site-header .user-menu-btn:hover { background: #fff !important; transform: translateY(-1px); }
+
+.site-header .header-icon-btn svg,
+.site-header .user-menu-btn svg {
+    width: 18px !important;
+    height: 18px !important;
+    fill: none !important;
+    stroke: var(--ico) !important;
+    stroke-width: 1.8 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+}
+
+.site-header .header-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 8px;
+    background: var(--ico) !important;
+    color: #fff !important;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 16px;
+    text-align: center;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.site-header .user-dropdown { top: 46px; }
+
+/* ---------- Hero ---------- */
+.hero-section {
+    display: flex !important;
+    align-items: center;
+    min-height: clamp(460px, 64vh, 600px) !important;
+    padding: 56px 5% 56px !important;
+    gap: 0 !important;
+    background:
+        linear-gradient(90deg, var(--hero-tint) 0%, var(--hero-tint) 30%, rgba(243, 218, 214, 0) 64%),
+        url('../../images/hero-bg.jpg') right bottom / auto 100% no-repeat,
+        var(--hero-tint) !important;
+}
+
+.hero-section::before { display: none !important; }
+.hero-content { max-width: 640px; }
+
+.hero-badge {
+    display: inline-flex;
+    padding: 7px 16px !important;
+    margin-bottom: 20px !important;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.55) !important;
+    color: #b0405e !important;
+    font-size: 12.5px !important;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+}
+
+.hero-title {
+    font-size: clamp(38px, 4.4vw, 58px) !important;
+    line-height: 1.08 !important;
+    font-weight: 700 !important;
+    margin-bottom: 18px !important;
+    color: #231c1e;
+}
+
+.hero-title span { font-style: italic; color: #d0587a !important; background: none !important; -webkit-text-fill-color: #d0587a !important; }
+
+.hero-subtitle { max-width: 520px; font-size: 16px !important; line-height: 1.7 !important; color: #5e5357 !important; margin-bottom: 28px !important; }
+
+.hero-cta-group { gap: 14px !important; margin-bottom: 40px !important; }
+
+.primary-cta, .secondary-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 28px !important;
+    font-size: 14.5px !important;
+    font-weight: 700;
+    border-radius: 999px !important;
+}
+
+.secondary-cta { background: rgba(255, 255, 255, 0.7) !important; border: 1px solid rgba(200, 79, 112, 0.25) !important; color: #231c1e !important; }
+
+.hero-stats { gap: 28px !important; }
+.hero-stats .stat-item h4 { font-family: var(--font-serif); font-size: 24px !important; font-weight: 700; color: #c24a6c !important; line-height: 1.2; }
+.hero-stats .stat-item p { font-size: 13px !important; color: #5e5357 !important; }
+
+/* ---------- Judul bagian ---------- */
+.section-title { font-size: 30px !important; line-height: 1.2; }
+.section-subtitle { font-size: 12px !important; letter-spacing: 2px; }
+.section-header-center { margin-bottom: 36px !important; }
+.product-section { padding: 56px 5% !important; }
+.category-section { padding: 56px 5% !important; }
+.category-card h3 { font-size: 17px !important; }
+.category-card span { font-size: 12.5px !important; }
+
+/* ---------- Kartu produk: tanpa tombol mata/hati, seluruh kartu bisa diklik ---------- */
+.product-grid { gap: 22px !important; }
+.card-overlay-actions { display: none !important; }
+
+.product-card { cursor: pointer; border-radius: 16px !important; }
+.product-card:focus-visible { outline: 2px solid var(--ico); outline-offset: 2px; }
+.product-card-top { height: 220px !important; }
+.discount-badge { top: 12px !important; left: 12px !important; font-size: 11px !important; padding: 3px 9px !important; }
+.rating-badge { top: 12px !important; right: 12px !important; font-size: 11.5px !important; padding: 3px 9px !important; }
+.product-card-body { padding: 16px 18px 18px !important; }
+.product-card .product-category { font-size: 11px !important; letter-spacing: 1px; }
+.product-title { font-size: 15.5px !important; line-height: 1.35; }
+.product-subtitle { font-size: 12.5px !important; }
+.current-price { font-size: 15.5px !important; }
+.original-price { font-size: 12px !important; }
+.add-cart-btn { padding: 7px 14px !important; font-size: 12.5px !important; border-radius: 999px !important; }
+
+/* ---------- Detail produk ---------- */
+.detail-title { font-size: 30px !important; line-height: 1.2; }
+.detail-main-price { font-size: 26px !important; }
+.detail-desc-paragraph { font-size: 15px; line-height: 1.7; }
+
+.action-row-flex { align-items: stretch; gap: 12px; flex-wrap: wrap; }
+
+.wishlist-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 52px;
+    padding: 0 22px;
+    border-radius: 999px;
+    border: 1px solid var(--ico-border);
+    background: #fff;
+    color: var(--ico);
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.wishlist-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.wishlist-btn:hover { background: #fff0f4; }
+.wishlist-btn.active { background: var(--ico); color: #fff; border-color: var(--ico); }
+.wishlist-btn.active svg { fill: currentColor; }
+
+/* ---------- Footer modern & bersih ---------- */
+.site-footer {
+    display: block !important;
+    margin-top: 40px;
+    padding: 56px 5% 0 !important;
+    background: #fff !important;
+    color: #4d4347 !important;
+    border-top: 1px solid #f1e3e6;
+}
+
+.site-footer .footer-inner {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.3fr;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-bottom: 40px;
+}
+
+.site-footer .brand-logo { display: inline-flex; align-items: center; gap: 10px; }
+.site-footer .logo-icon { width: 30px !important; height: 30px !important; }
+.site-footer .brand-name { font-size: 19px !important; font-weight: 700; letter-spacing: 3px !important; color: #231c1e; }
+.site-footer .footer-brand-info p { margin-top: 14px; max-width: 290px; font-size: 14px !important; line-height: 1.7; color: #7a6f73; }
+
+.site-footer .footer-col h4 {
+    margin-bottom: 16px;
+    font-family: var(--font-sans) !important;
+    font-size: 12px !important;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #231c1e;
+}
+
+.site-footer .footer-col ul { list-style: none; display: grid; gap: 10px; padding: 0; }
+.site-footer .footer-col a { font-size: 14px !important; color: #6f6569 !important; transition: color 0.2s; }
+.site-footer .footer-col a:hover { color: var(--ico) !important; }
+
+.site-footer .footer-contact li { display: flex; align-items: center; gap: 10px; font-size: 14px; color: #6f6569; }
+.site-footer .footer-contact svg { flex: none; width: 17px; height: 17px; fill: none; stroke: var(--ico); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+.site-footer .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0 !important;
+    border-top: 1px solid #f1e3e6 !important;
+    font-size: 13px !important;
+    color: #9a8f93 !important;
+}
+
+/* ---------- Responsif ---------- */
+@media (max-width: 900px) {
+    .site-header { padding: 0 4% !important; }
+    .site-header .nav-menu { display: none; }
+    .site-footer .footer-inner { grid-template-columns: 1fr 1fr; }
+    .hero-section { background-position: 70% bottom, 70% bottom, 0 0 !important; }
+}
+
+@media (max-width: 560px) {
+    .site-footer .footer-inner { grid-template-columns: 1fr; gap: 28px; }
+    .site-footer .footer-bottom { justify-content: center; text-align: center; }
+    .hero-title { font-size: 36px !important; }
+    .product-card-top { height: 180px !important; }
+}
+
+/* ---------- Hero parallax ---------- */
+.hero-section {
+    position: relative;
+    isolation: isolate;
+    justify-content: space-between;
+    gap: 48px !important;
+    background: var(--hero-tint) !important;
+}
+
+/* Lapisan latar. Dilebihkan 80px ke atas agar tidak muncul celah saat bergeser */
+.hero-bg {
+    position: absolute;
+    inset: -80px 0 0;
+    z-index: -1;
+    background:
+        linear-gradient(90deg, var(--hero-tint) 0%, var(--hero-tint) 30%, rgba(243, 218, 214, 0) 64%),
+        url('../../images/hero-bg.jpg') right bottom / cover no-repeat;
+    will-change: transform;
+}
+
+.hero-front {
+    flex: 0 1 360px;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border: 6px solid #fff;
+    border-radius: 999px 999px 24px 24px;
+    box-shadow: 0 20px 45px rgba(200, 107, 130, 0.18);
+}
+
+.hero-front img { width: 100%; height: 100%; object-fit: cover; }
+
+@media (max-width: 900px) {
+    .hero-front { display: none; }
+    .hero-bg { background-position: 70% bottom; }
+}
+
+/* ---------- Menu profil ---------- */
+.ticker-bar[hidden] { display: none !important; }
+.account-link { display: inline-block; margin-top: 6px; font-size: 13px; font-weight: 700; color: #c43d66; }
+.account-type { overflow-wrap: anywhere; }
+
+/* ---------- Marquee berulang tanpa jeda ---------- */
+.ticker-track { animation: ticker-loop var(--ticker-time, 40s) linear infinite !important; }
+@keyframes ticker-loop { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ---------- Kartu produk konsisten ---------- */
+.product-card { display: flex; flex-direction: column; }
+.product-card-body { flex: 1; display: flex; flex-direction: column; }
+.product-card-footer { margin-top: auto; flex-direction: column !important; align-items: stretch !important; gap: 10px; }
+.product-card .price-box { display: flex; flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: 8px; }
+.product-card .add-cart-btn { width: 100%; justify-content: center; }
+
+/* ---------- Footer bawah di tengah ---------- */
+.site-footer .footer-bottom { justify-content: center !important; text-align: center; }
+
+/* ---------- Pop-up checkout ---------- */
+dialog.co { margin: auto; width: min(440px, 94vw); max-height: 90vh; border: 0; border-radius: 14px; padding: 0 20px 20px; }
+dialog.co::backdrop { background: rgba(0, 0, 0, .5); }
+.co-head, .co-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.co-head { padding: 18px 0; }
+.co-body { display: grid; gap: 12px; }
+.co-option { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; padding: 16px; border-radius: 10px; box-shadow: 0 1px 8px rgba(0,0,0,.1); cursor: pointer; }
+.co-icon { font-size: 30px; }
+.co-option small { display: block; color: #777; }
+.co-option em { display: inline-block; margin-top: 6px; padding: 2px 10px; border: 1px solid #c43d66; border-radius: 5px; color: #c43d66; font-style: normal; font-size: 12px; }
+.co-option input { width: 18px; height: 18px; accent-color: #c43d66; }
+.co-note { background: #fdf0f2; border-radius: 8px; padding: 10px 12px; font-size: 13px; }
+.co-empty { text-align: center; padding: 40px 0; }
+.co-promo { padding: 12px; border: 1px solid #e5c5cd; border-radius: 8px; font: inherit; }
+.co-body img { max-width: 240px; margin: auto; }
+.co-main { display: block; width: 100%; text-align: center; justify-content: center; }
+.co-main:disabled { opacity: .4; }
+.co-main[hidden] { display: none; }
+.co-error { color: #c0264b; font-size: 13px; margin-top: 8px; }
+
+/* ---------- Pesanan Saya per metode ---------- */
+.order-group { background: #fdf3f5; padding: 14px; border-radius: 12px; margin-bottom: 18px; }
+.order-group h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.order-group h3 img { width: 34px; }
+.order-row { background: #fff; border-radius: 10px; padding: 16px; margin-top: 10px; }
+.order-row summary { cursor: pointer; list-style: none; }
+.order-place { color: #c43d66; margin-bottom: 10px; }
+.order-head { display: flex; align-items: center; gap: 14px; }
+.order-head img { width: 52px; height: 52px; object-fit: cover; border-radius: 8px; }
+.order-head div { flex: 1; display: grid; }
+.order-head small { color: #777; }
+.order-line { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; }
+
+/* ---------- Kategori: satu baris, geser ke samping ---------- */
+.category-grid {
+    display: flex !important;
+    flex-wrap: nowrap;
+    gap: 30px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    padding: 6px 4px 16px;
+}
+.category-grid .category-card {
+    flex: 0 0 calc((100% - 90px) / 4);
+    scroll-snap-align: start;
+}
+@media (max-width: 900px) { .category-grid .category-card { flex-basis: 45%; } }
+@media (max-width: 640px) { .category-grid .category-card { flex-basis: 75%; } }

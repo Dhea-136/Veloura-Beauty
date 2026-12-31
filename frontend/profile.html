@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Saya - Veloura</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="stylesheet" href="assets/css/index.css">
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/api.js" defer></script>
+    <script src="assets/js/layout.js" defer></script>
+    <script src="assets/js/common.js?v=22" defer></script>
+    <script src="assets/js/profile.js" defer></script>
+    <link rel="stylesheet" href="assets/css/layout.css?v=13">
+    <style>
+        .profile-page { max-width: 560px; margin: 0 auto; padding: 48px 20px 64px; }
+        .profile-page h1 { font-family: var(--font-serif); font-size: 32px; margin-bottom: 4px; }
+        .profile-page h2 { font-family: var(--font-serif); font-size: 20px; margin-bottom: 16px; }
+        .profile-meta { color: var(--text-secondary); margin-bottom: 28px; }
+        .profile-card { border: 1px solid var(--border-light); border-radius: 16px; padding: 24px; margin-bottom: 20px; }
+        .profile-card label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+        .profile-card input { width: 100%; padding: 12px 14px; border: 1px solid var(--border-hover); border-radius: 8px; font: inherit; font-size: 14px; }
+        .profile-card input[readonly] { background: #f6f2f3; color: var(--text-secondary); }
+        .profile-field { margin-bottom: 16px; }
+        .profile-field small { color: var(--text-secondary); }
+    </style>
+</head>
+<body data-page="profile">
+    <header id="site-header"></header>
+
+    <main class="profile-page">
+        <h1>Profil Saya</h1>
+        <p class="profile-meta" id="profile-since">Memuat profil...</p>
+
+        <form class="profile-card" id="profile-form">
+            <h2>Data Diri</h2>
+            <div class="profile-field">
+                <label for="p-name">Nama Lengkap</label>
+                <input id="p-name" name="name" maxlength="100" autocomplete="name" required>
+            </div>
+            <div class="profile-field">
+                <label for="p-email">Email</label>
+                <input id="p-email" type="email" readonly>
+                <small>Satu email untuk satu akun. Email tidak bisa diubah.</small>
+            </div>
+            <div class="profile-field">
+                <label for="p-phone">Nomor Telepon</label>
+                <input id="p-phone" name="phone" type="tel" maxlength="30" autocomplete="tel" placeholder="081234567890">
+            </div>
+            <button type="submit" class="primary-cta">Simpan Profil</button>
+        </form>
+
+        <form class="profile-card" id="password-form">
+            <h2>Ganti Kata Sandi</h2>
+            <div class="profile-field">
+                <label for="p-current">Kata Sandi Saat Ini</label>
+                <input id="p-current" name="current_password" type="password" autocomplete="current-password" required>
+            </div>
+            <div class="profile-field">
+                <label for="p-new">Kata Sandi Baru (minimal 6 karakter)</label>
+                <input id="p-new" name="new_password" type="password" minlength="6" autocomplete="new-password" required>
+            </div>
+            <button type="submit" class="primary-cta">Ganti Kata Sandi</button>
+        </form>
+    </main>
+
+    <footer id="site-footer"></footer>
+</body>
+</html>

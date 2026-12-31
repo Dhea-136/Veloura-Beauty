@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Detail Produk - Veloura Beauty</title>
+    <meta name="description" content="Lihat detail, manfaat, ulasan produk, dan pesan online di Veloura.">
+
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="stylesheet" href="assets/css/index.css">
+    
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/api.js" defer></script>
+    <script src="assets/js/layout.js" defer></script>
+    <script src="assets/js/common.js?v=25" defer></script>
+    <script src="assets/js/product.js?v=14" defer></script>
+    <script src="assets/js/product-extra.js?v=26" defer></script>
+
+    <style>
+        .product-page-container {
+            padding: 40px 6% 80px;
+        }
+
+        .breadcrumb-nav {
+            font-size: 13.5px;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+        }
+
+        .breadcrumb-nav a:hover {
+            color: var(--brand);
+        }
+
+        .breadcrumb-nav .current {
+            color: var(--brand);
+            font-weight: 700;
+        }
+
+        .detail-layout-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 60px;
+            margin-bottom: 80px;
+        }
+
+        .main-product-gallery {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            background: #fdf5f7;
+            height: 520px;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-md);
+        }
+
+        .main-product-gallery img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .detail-content-side {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail-category-tag {
+            font-size: 12.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--brand);
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+        }
+
+        .detail-title {
+            font-family: var(--font-serif);
+            font-size: 38px;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+
+        .detail-subtitle-text {
+            font-size: 15px;
+            color: var(--text-secondary);
+            margin-bottom: 18px;
+        }
+
+        .detail-rating-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            font-size: 14px;
+        }
+
+        .star-box {
+            color: #f1c40f;
+            font-weight: 800;
+        }
+
+        .stock-tag {
+            background: #e8f8f0;
+            color: #2e7d32;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+        }
+
+        .detail-price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 14px;
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .detail-main-price {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--brand-dark);
+        }
+
+        .detail-old-price {
+            font-size: 18px;
+            color: var(--text-light);
+            text-decoration: line-through;
+        }
+
+        .detail-desc-paragraph {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .detail-benefits-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 32px;
+        }
+
+        .action-row-flex {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .detail-qty-box {
+            display: flex;
+            align-items: center;
+            border: 1.5px solid var(--border-hover);
+            border-radius: var(--radius-full);
+            padding: 4px;
+            background: var(--bg-alt);
+        }
+
+        .detail-qty-box button {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            font-size: 18px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background var(--transition-fast);
+        }
+
+        .detail-qty-box button:hover {
+            background: var(--brand-light);
+            color: var(--brand);
+        }
+
+        .detail-qty-box span {
+            width: 40px;
+            text-align: center;
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .accordion-section {
+            border-top: 1px solid var(--border-light);
+        }
+
+        .accordion-item {
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .accordion-header {
+            width: 100%;
+            padding: 18px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: var(--font-serif);
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-align: left;
+        }
+
+        .accordion-body {
+            padding-bottom: 20px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            display: none;
+        }
+
+        .accordion-item.active .accordion-body {
+            display: block;
+        }
+
+        /* Reviews Section */
+        .reviews-section-container {
+            margin-top: 60px;
+            padding-top: 60px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .review-card {
+            background: var(--bg-alt);
+            padding: 24px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-light);
+            margin-bottom: 16px;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .review-author {
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .review-rating {
+            color: #f1c40f;
+            font-size: 13px;
+        }
+
+        .review-form-card {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: var(--radius-md);
+            border: 1.5px solid var(--border-hover);
+            margin-top: 30px;
+        }
+    </style>
+    <link rel="stylesheet" href="assets/css/layout.css?v=13">
+    <style>
+        /* Tombol jumlah, keranjang, dan favorit versi ringkas */
+        #product-detail-page .action-row-flex { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 16px; }
+        #product-detail-page .action-row-flex > * { box-sizing: border-box; height: 40px; min-height: 0; margin: 0; }
+        #product-detail-page .detail-qty-box { display: flex; align-items: center; padding: 0 4px; }
+        #product-detail-page .detail-qty-box button { width: 30px; height: 30px; min-height: 0; padding: 0; font-size: 16px; }
+        #product-detail-page .detail-qty-box span { width: 28px; font-size: 14px; }
+        #product-detail-page #detail-add-cart-btn,
+        #product-detail-page .wishlist-btn { width: auto; padding: 0 16px !important; font-size: 13px !important; white-space: nowrap; }
+        #product-detail-page #detail-add-cart-btn { flex: 1 1 170px !important; }
+        #product-detail-page .wishlist-btn svg { width: 16px; height: 16px; }
+        #product-detail-page .action-row-flex button:disabled { opacity: .45; cursor: not-allowed; }
+        #product-detail-page #detail-stock.habis { background: #fdecec; color: #b3261e; }
+    </style>
+</head>
+
+<body data-page="product">
+
+    <!-- ANNOUNCEMENT TICKER -->
+    <header id="site-header"></header>
+
+    <main class="product-page-container" id="product-detail-page">
+
+        <!-- PRODUCT DETAIL MAIN GRID -->
+        <section class="detail-layout-grid">
+            <div class="main-product-gallery">
+                <img id="detail-image" src="" alt="Foto produk">
+            </div>
+
+            <div class="detail-content-side">
+                <span class="detail-category-tag" id="detail-category">KATEGORI</span>
+                <h1 class="detail-title" id="detail-title">Nama Produk</h1>
+                <p class="detail-subtitle-text" id="detail-subtitle">Keterangan singkat...</p>
+
+                <div class="detail-rating-row">
+                    <span class="star-box" id="detail-rating-stars">★★★★★</span>
+                    <span id="detail-rating-text">4.9 (120 ulasan)</span>
+                    <span class="stock-tag" id="detail-stock">Memeriksa stok…</span>
+                </div>
+
+                <div class="detail-price-row">
+                    <span class="detail-main-price" id="detail-price">Rp0</span>
+                    <span class="detail-old-price" id="detail-old-price"></span>
+                </div>
+
+                <div class="action-row-flex">
+                    <div class="detail-qty-box">
+                        <button type="button" id="qty-minus-btn">−</button>
+                        <span id="detail-qty-val">1</span>
+                        <button type="button" id="qty-plus-btn">+</button>
+                    </div>
+
+                    <button type="button" class="primary-cta" id="detail-add-cart-btn" style="flex:1;">
+                        Tambah ke Keranjang
+                    </button>
+
+                    <button type="button" class="wishlist-btn" id="detail-wishlist-btn">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.7c0 5.5-8.8 10.2-8.8 10.2S3.2 14.2 3.2 8.7A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"></path></svg>
+                        <span>Tambah ke Favorit</span>
+                    </button>
+                </div>
+
+                <p class="detail-desc-paragraph" id="detail-desc">
+                    Deskripsi produk...
+                </p>
+
+                <div class="detail-benefits-list" id="detail-benefits"></div>
+
+                <!-- ACCORDIONS -->
+                <div class="accordion-section">
+                    <div class="accordion-item active">
+                        <button type="button" class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>Detail & Formula Produk</span>
+                            <span>▾</span>
+                        </button>
+                        <div class="accordion-body">
+                            Dibuat dari 100% bahan alami yang aman. Teruji klinis dan lembut untuk semua jenis kulit & rambut. Bebas paraben, sulfat, dan pewarna sintetis.
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button type="button" class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>Cara Pemakaian</span>
+                            <span>▾</span>
+                        </button>
+                        <div class="accordion-body">
+                            Teteskan 2-3 tetes pada kulit/rambut bersih. Pijat lembut memutar ke atas hingga meresap. Gunakan pagi dan malam.
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button type="button" class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>Pengiriman & Retur</span>
+                            <span>▾</span>
+                        </button>
+                        <div class="accordion-body">
+                            Pesanan dikirim dalam 24 jam. <span data-ship-text></span> Garansi uang kembali 7 hari.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CUSTOMER REVIEWS SECTION -->
+        <section class="reviews-section-container">
+            <h2 class="section-title" style="margin-bottom:30px;">Ulasan & Penilaian Pelanggan</h2>
+
+            <div id="reviews-list-box">
+                <div class="review-card">
+                    <div class="review-header">
+                        <span class="review-author">Sarah Jenkins</span>
+                        <span class="review-rating">★★★★★</span>
+                    </div>
+                    <p style="font-size:14px; color:var(--text-secondary);">"Suka sekali produknya! Kulit terasa lembap dan cerah. Langsung pesan lagi!"</p>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <span class="review-author">Amanda Clarissa</span>
+                        <span class="review-rating">★★★★★</span>
+                    </div>
+                    <p style="font-size:14px; color:var(--text-secondary);">"Wanginya enak dan tidak lengket. Pengiriman juga cepat! Veloura tidak pernah mengecewakan."</p>
+                </div>
+            </div>
+
+            <!-- WRITE REVIEW FORM -->
+            <div class="review-form-card">
+                <h3 style="font-family:var(--font-serif); font-size:22px; margin-bottom:16px;">Tulis Ulasan</h3>
+                <form id="add-review-form" onsubmit="handleReviewSubmit(event)">
+                    <div style="margin-bottom:16px;">
+                        <label style="display:block; font-size:13px; font-weight:700; margin-bottom:6px;">Nama Kamu</label>
+                        <input type="text" id="review-name" required placeholder="Masukkan nama..." style="width:100%; padding:12px; border-radius:var(--radius-sm); border:1px solid var(--border-hover);">
+                    </div>
+
+                    <div style="margin-bottom:16px;">
+                        <label style="display:block; font-size:13px; font-weight:700; margin-bottom:6px;">Penilaian</label>
+                        <select id="review-rating-select" style="padding:10px; border-radius:var(--radius-sm); border:1px solid var(--border-hover);">
+                            <option value="5">★★★★★ (5 Bintang)</option>
+                            <option value="4">★★★★☆ (4 Bintang)</option>
+                            <option value="3">★★★☆☆ (3 Bintang)</option>
+                        </select>
+                    </div>
+
+                    <div style="margin-bottom:20px;">
+                        <label style="display:block; font-size:13px; font-weight:700; margin-bottom:6px;">Isi Ulasan</label>
+                        <textarea id="review-comment" required rows="3" placeholder="Ceritakan pengalamanmu dengan produk ini..." style="width:100%; padding:12px; border-radius:var(--radius-sm); border:1px solid var(--border-hover);"></textarea>
+                    </div>
+
+                    <button type="submit" class="primary-cta" style="padding:12px 28px; font-size:14px;">Kirim Ulasan</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- RELATED PRODUCTS -->
+        <section style="margin-top:80px;">
+            <h2 class="section-title" style="margin-bottom:30px;">Mungkin Kamu Suka</h2>
+            <div class="product-grid" id="related-products-grid"></div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="site-footer"></footer>
+
+    <!-- SLIDE-OVER CART DRAWER -->
+    <div class="drawer-overlay" id="cart-drawer-overlay" onclick="if(event.target === this) toggleCartDrawer(false)">
+        <div class="cart-drawer">
+            <div class="drawer-header">
+                <h3>Keranjang Kamu</h3>
+                <button type="button" class="close-drawer-btn" onclick="toggleCartDrawer(false)">✕</button>
+            </div>
+
+            <div class="shipping-progress-container">
+                <div class="shipping-text" id="shipping-progress-text"></div>
+                <div class="shipping-progress-bar">
+                    <div class="shipping-progress-fill" id="shipping-progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="drawer-body">
+                <div class="cart-items-list" id="drawer-cart-list"></div>
+            </div>
+
+            <div class="drawer-footer">
+                <div class="promo-code-box">
+                    <input type="text" id="promo-input" placeholder="Kode promo">
+                    <button type="button" onclick="applyPromoCode()">Pakai</button>
+                </div>
+
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <strong id="drawer-subtotal">Rp0</strong>
+                </div>
+
+                <div class="summary-row total">
+                    <span>Total Bayar:</span>
+                    <strong id="drawer-grandtotal">Rp0</strong>
+                </div>
+
+                <button type="button" class="checkout-btn" onclick="checkoutCart()">
+                    Bayar Sekarang ➔
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- QUICK VIEW MODAL -->
+    <div class="modal-backdrop" id="quickview-modal" onclick="if(event.target === this) closeQuickView()">
+        <div class="quickview-card">
+            <button type="button" class="close-modal-btn" onclick="closeQuickView()">✕</button>
+            <div class="qv-img-container">
+                <img id="qv-image" src="" alt="Pratinjau produk">
+            </div>
+            <div class="qv-details">
+                <span class="qv-category" id="qv-category">KATEGORI</span>
+                <h2 class="qv-title" id="qv-title">Nama Produk</h2>
+                <div class="qv-price" id="qv-price">Rp0</div>
+                <p class="qv-desc" id="qv-desc">Deskripsi produk...</p>
+                <div class="qv-benefits" id="qv-benefits"></div>
+                
+                <button type="button" class="primary-cta" id="qv-add-cart-btn" style="margin-top:auto; width:100%;">
+                    <svg viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-0.2em"><path d="M2 3h3l3 12h10l3-8H6M9 20v.1M17 20v.1"/></svg> Tambah ke Keranjang
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEARCH MODAL -->
+    <div class="search-modal" id="search-modal">
+        <div class="search-header-container">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+                <span style="font-size:14px; font-weight:700; color:var(--brand); letter-spacing:1px;">CARI PRODUK</span>
+                <button type="button" class="close-drawer-btn" onclick="toggleSearchModal(false)">✕</button>
+            </div>
+            
+            <div class="search-input-wrapper">
+                <input type="text" id="search-input-field" placeholder="Cari skincare, makeup, haircare..." oninput="handleLiveSearch(this.value)">
+            </div>
+        </div>
+
+        <div class="search-results-area">
+            <div class="product-grid" id="search-results-grid"></div>
+        </div>
+    </div>
+
+</body>
+</html>

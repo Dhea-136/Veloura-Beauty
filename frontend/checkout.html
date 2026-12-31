@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout - Veloura</title>
+<link rel="stylesheet" href="assets/css/index.css"><link rel="stylesheet" href="assets/css/layout.css?v=13">
+<style>.box{max-width:560px;margin:auto;padding:40px 20px;display:grid;gap:14px}.box input,.box textarea{width:100%;padding:12px;border:1px solid #e5c5cd;border-radius:8px;font:inherit}#map{height:300px}#qr img{max-width:260px}</style>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/api.js" defer></script><script src="assets/js/layout.js" defer></script><script src="assets/js/common.js?v=22" defer></script><script src="assets/js/checkout.js?v=22" defer></script>
+</head>
+<body><header id="site-header"></header>
+<main class="box"><h1>Checkout</h1>
+<div id="form">
+<p><label><input type="radio" name="m" value="pickup" checked style="width:auto"> Ambil di toko</label></p>
+<p><label><input type="radio" name="m" value="delivery" style="width:auto"> Dikirim</label></p>
+<input id="promo" placeholder="Kode promo (jika ada)">
+<p id="info"></p>
+<p><a href="alamat.html?checkout">Ubah alamat</a></p>
+<button class="primary-cta" id="order">Buat Pesanan &amp; Bayar QRIS</button>
+</div>
+<div id="qr"></div>
+</main><footer id="site-footer"></footer></body></html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Veloura - Destinasi Kecantikan Harian</title>
+    <meta name="description" content="Temukan skincare, makeup, haircare, dan bodycare di Veloura. Organik, bebas uji hewan, untuk kulit cerah setiap hari.">
+
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="stylesheet" href="assets/css/index.css?v=3">
+    
+    <script src="assets/js/config.js?v=3"></script>
+    <script src="assets/js/api.js?v=3" defer></script>
+    <script src="assets/js/layout.js?v=3" defer></script>
+    <script src="assets/js/common.js?v=22" defer></script>
+    <script src="assets/js/home.js?v=13" defer></script>
+    <script src="assets/js/parallax.js?v=1" defer></script>
+    <link rel="stylesheet" href="assets/css/layout.css?v=15">
+    <script src="assets/js/kategori.js" defer></script>
+</head>
+
+<body data-page="home">
+
+    <!-- SITE HEADER -->
+    <header id="site-header"></header>
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero-section">
+            <div class="hero-bg" aria-hidden="true"></div>
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <svg viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-0.2em"><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></svg> Formula organik &amp; bebas uji hewan
+                </div>
+                
+                <h1 class="hero-title">
+                    Temukan <span>Kilau Alamimu</span>
+                </h1>
+
+                <p class="hero-subtitle">
+                    Sempurnakan rutinitas harianmu dengan perawatan bersih dan teruji klinis untuk menutrisi kulit dan rambutmu.
+                </p>
+
+                <div class="hero-cta-group">
+                    <a href="shop.html" class="primary-cta">
+                        Lihat Koleksi
+                    </a>
+                    <a href="#category-section" class="secondary-cta">
+                        Jelajahi Kategori
+                    </a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h4>15k+</h4>
+                        <p>Pelanggan Puas</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>100%</h4>
+                        <p>Bersih & Organik</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>4.9 ★</h4>
+                        <p>Rata-rata Penilaian</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-front">
+                <img src="images/skincare.jpg" alt="Produk skincare Veloura">
+            </div>
+        </section>
+
+        <!-- CATEGORIES SECTION -->
+        <section class="category-section" id="category-section">
+            <div class="section-header-center">
+                <span class="section-subtitle">PERAWATAN PILIHAN</span>
+                <h2 class="section-title">Belanja per Kategori</h2>
+            </div>
+
+            <div class="category-grid">
+                <a href="shop.html?category=Skincare" class="category-card">
+                    <div class="category-img-wrapper">
+                        <img src="images/skincare.jpg" alt="Kategori Skincare">
+                    </div>
+                    <h3>Skincare</h3>
+                    <span>Serum, Pelembap & Pembersih</span>
+                </a>
+
+                <a href="shop.html?category=Makeup" class="category-card">
+                    <div class="category-img-wrapper">
+                        <img src="images/makeup.jpg" alt="Kategori Makeup">
+                    </div>
+                    <h3>Makeup</h3>
+                    <span>Lipstik, Perona Pipi & Bedak</span>
+                </a>
+
+                <a href="shop.html?category=Haircare" class="category-card">
+                    <div class="category-img-wrapper">
+                        <img src="images/haircare.jpg" alt="Kategori Haircare">
+                    </div>
+                    <h3>Haircare</h3>
+                    <span>Sampo, Serum & Masker</span>
+                </a>
+
+                <a href="shop.html?category=Bodycare" class="category-card">
+                    <div class="category-img-wrapper">
+                        <img src="images/bodycare.jpg" alt="Kategori Bodycare">
+                    </div>
+                    <h3>Bodycare</h3>
+                    <span>Losion Lembut & Lulur Garam</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- NEW ARRIVALS -->
+        <section class="product-section" id="new-arrivals-section">
+            <div class="section-header-flex">
+                <div>
+                    <span class="section-subtitle">FORMULA TERBARU</span>
+                    <h2 class="section-title">Produk Terbaru</h2>
+                </div>
+                <a href="shop.html" class="view-all-link">Lihat Semua Produk </a>
+            </div>
+
+            <div id="new-arrivals-grid" class="product-grid">
+                <!-- Loaded dynamically via home.js -->
+            </div>
+        </section>
+
+        <!-- BRAND FEATURES -->
+        <section class="features-section">
+            <div class="features-grid">
+                <div class="feature-box">
+                    <div class="feature-icon"><svg viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-0.2em"><path d="M5 19C4 9 11 4 20 4c0 10-6 17-15 15zM5 19l8-8"/></svg></div>
+                    <div class="feature-info">
+                        <h4>100% Organik</h4>
+                        <p>Dari bahan alami yang berkelanjutan</p>
+                    </div>
+                </div>
+
+                <div class="feature-box">
+                    <div class="feature-icon"><svg viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-0.2em"><path d="M12 21C5 15 3 12 3 8.500a4.500 4.500 0 0 1 9-1 4.500 4.500 0 0 1 9 1c0 3.500-2 6.500-9 12.500z"/></svg></div>
+                    <div class="feature-info">
+                        <h4>Bebas Uji Hewan</h4>
+                        <p>Tidak diuji pada hewan, bersertifikat etis</p>
+                    </div>
+                </div>
+
+                <div class="feature-box">
+                    <div class="feature-icon"><svg viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-0.2em"><path d="M2 6h12v11H2zM14 10h4l4 4v3h-8M7 17a2 2 0 1 0 0 .1M18 17a2 2 0 1 0 0 .1"/></svg></div>
+                    <div class="feature-info">
+                        <h4>Pengiriman Cepat</h4>
+                        <p>Dikirim di hari yang sama</p>
+                    </div>
+                </div>
+
+                <div class="feature-box">
+                    <div class="feature-icon"><svg viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-0.2em"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg></div>
+                    <div class="feature-info">
+                        <h4>Garansi 7 Hari</h4>
+                        <p>Uang kembali penuh jika tidak puas</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BEST SELLERS -->
+        <section class="product-section" id="best-sellers-section">
+            <div class="section-header-flex">
+                <div>
+                    <span class="section-subtitle">FAVORIT PELANGGAN</span>
+                    <h2 class="section-title">Terlaris</h2>
+                </div>
+                <a href="shop.html" class="view-all-link">Lihat Semua Produk </a>
+            </div>
+
+            <div id="best-sellers-grid" class="product-grid">
+                <!-- Loaded dynamically via home.js -->
+            </div>
+        </section>
+
+        <!-- SALE SECTION -->
+        <section class="product-section" id="sale-section" style="background-color: var(--bg-alt); border-top: 1px solid var(--border-light);">
+            <div class="section-header-flex">
+                <div>
+                    <span class="section-subtitle">PENAWARAN TERBATAS</span>
+                    <h2 class="section-title">Diskon Spesial</h2>
+                </div>
+                <a href="shop.html" class="view-all-link">Lihat Semua Promo </a>
+            </div>
+
+            <div id="sale-grid" class="product-grid">
+                <!-- Loaded dynamically via home.js -->
+            </div>
+        </section>
+
+        <!-- NEWSLETTER SECTION -->
+        <section class="newsletter-section">
+            <div class="newsletter-card">
+                <h2>Gabung Veloura Circle</h2>
+                <p>Berlangganan untuk tips kecantikan, info produk baru lebih awal.</p>
+                <p data-promo-text></p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); showToast('Terima kasih sudah berlangganan!'); this.reset();">
+                    <input type="email" placeholder="Masukkan alamat email..." required>
+                    <button type="submit">Langganan</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="site-footer"></footer>
+
+    <!-- SLIDE-OVER CART DRAWER -->
+    <div class="drawer-overlay" id="cart-drawer-overlay" onclick="if(event.target === this) toggleCartDrawer(false)">
+        <div class="cart-drawer">
+            <div class="drawer-header">
+                <h3>Keranjang Kamu</h3>
+                <button type="button" class="close-drawer-btn" onclick="toggleCartDrawer(false)">✕</button>
+            </div>
+
+            <div class="shipping-progress-container">
+                <div class="shipping-text" id="shipping-progress-text"></div>
+                <div class="shipping-progress-bar">
+                    <div class="shipping-progress-fill" id="shipping-progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="drawer-body">
+                <div class="cart-items-list" id="drawer-cart-list">
+                    <!-- Cart items rendered dynamically -->
+                </div>
+            </div>
+
+            <div class="drawer-footer">
+                <div class="promo-code-box">
+                    <input type="text" id="promo-input" placeholder="Kode promo">
+                    <button type="button" onclick="applyPromoCode()">Pakai</button>
+                </div>
+
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <strong id="drawer-subtotal">Rp0</strong>
+                </div>
+
+                <div class="summary-row total">
+                    <span>Total Bayar:</span>
+                    <strong id="drawer-grandtotal">Rp0</strong>
+                </div>
+
+                <button type="button" class="checkout-btn" onclick="checkoutCart()">
+                    Bayar Sekarang ➔
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- QUICK VIEW MODAL -->
+    <div class="modal-backdrop" id="quickview-modal" onclick="if(event.target === this) closeQuickView()">
+        <div class="quickview-card">
+            <button type="button" class="close-modal-btn" onclick="closeQuickView()">✕</button>
+            <div class="qv-img-container">
+                <img id="qv-image" src="" alt="Pratinjau produk">
+            </div>
+            <div class="qv-details">
+                <span class="qv-category" id="qv-category">KATEGORI</span>
+                <h2 class="qv-title" id="qv-title">Nama Produk</h2>
+                <div class="qv-price" id="qv-price">Rp0</div>
+                <p class="qv-desc" id="qv-desc">Deskripsi produk...</p>
+                <div class="qv-benefits" id="qv-benefits"></div>
+                
+                <button type="button" class="primary-cta" id="qv-add-cart-btn" style="margin-top:auto; width:100%;">
+                    <svg viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-0.2em"><path d="M2 3h3l3 12h10l3-8H6M9 20v.1M17 20v.1"/></svg> Tambah ke Keranjang
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEARCH MODAL -->
+    <div class="search-modal" id="search-modal">
+        <div class="search-header-container">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+                <span style="font-size:14px; font-weight:700; color:var(--brand); letter-spacing:1px;">CARI PRODUK</span>
+                <button type="button" class="close-drawer-btn" onclick="toggleSearchModal(false)">✕</button>
+            </div>
+            
+            <div class="search-input-wrapper">
+                <input type="text" id="search-input-field" placeholder="Cari skincare, makeup, haircare..." oninput="handleLiveSearch(this.value)">
+            </div>
+        </div>
+
+        <div class="search-results-area">
+            <div class="product-grid" id="search-results-grid">
+                <!-- Search results rendered dynamically -->
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

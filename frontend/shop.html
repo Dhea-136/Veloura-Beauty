@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Katalog Produk - Veloura Beauty</title>
+    <meta name="description" content="Jelajahi produk kecantikan. Saring berdasarkan kategori, harga, dan penilaian.">
+
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="stylesheet" href="assets/css/index.css">
+    
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/api.js" defer></script>
+    <script src="assets/js/layout.js" defer></script>
+    <script src="assets/js/common.js?v=22" defer></script>
+    <script src="assets/js/shop.js" defer></script>
+
+    <style>
+        /* Shop Specific Controls */
+        .shop-hero-banner {
+            padding: 50px 6%;
+            background: linear-gradient(135deg, #fdf2f4 0%, #f7e4e8 100%);
+            border-bottom: 1px solid var(--border-light);
+            text-align: center;
+        }
+
+        .shop-hero-banner h1 {
+            font-family: var(--font-serif);
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .shop-hero-banner p {
+            font-size: 16px;
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .shop-filter-bar {
+            padding: 30px 6%;
+            background: var(--bg-main);
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .filter-group-left {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .category-chip-btn {
+            padding: 10px 22px;
+            border-radius: var(--radius-full);
+            background: var(--bg-alt);
+            border: 1px solid var(--border-hover);
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            transition: all var(--transition-fast);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .category-chip-btn .count-tag {
+            font-size: 11px;
+            padding: 2px 7px;
+            border-radius: 10px;
+            background: rgba(0,0,0,0.06);
+        }
+
+        .category-chip-btn:hover, .category-chip-btn.active {
+            background: var(--brand);
+            color: #ffffff;
+            border-color: var(--brand);
+        }
+
+        .category-chip-btn.active .count-tag {
+            background: rgba(255,255,255,0.25);
+            color: #ffffff;
+        }
+
+        .filter-group-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .search-shop-input {
+            padding: 10px 18px;
+            border-radius: var(--radius-full);
+            border: 1px solid var(--border-hover);
+            font-size: 13.5px;
+            outline: none;
+            width: 220px;
+        }
+
+        .search-shop-input:focus {
+            border-color: var(--brand);
+            box-shadow: 0 0 0 3px rgba(200, 107, 130, 0.15);
+        }
+
+        .sort-select {
+            padding: 10px 18px;
+            border-radius: var(--radius-full);
+            border: 1px solid var(--border-hover);
+            font-size: 13.5px;
+            font-weight: 600;
+            background: var(--bg-main);
+            outline: none;
+            cursor: pointer;
+        }
+
+        .price-slider-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .shop-catalog-section {
+            padding: 40px 6% 80px;
+        }
+
+        .catalog-status-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+    </style>
+    <link rel="stylesheet" href="assets/css/layout.css?v=13">
+</head>
+
+<body data-page="shop">
+
+    <!-- ANNOUNCEMENT TICKER -->
+    <header id="site-header"></header>
+
+    <main>
+
+        <!-- SHOP HERO BANNER -->
+        <section class="shop-hero-banner">
+            <h1>Semua Produk Kecantikan</h1>
+            <p>Jelajahi koleksi lengkap skincare, makeup, serta perawatan rambut dan tubuh.</p>
+        </section>
+
+        <!-- FILTER & TOOLBAR BAR -->
+        <section class="shop-filter-bar">
+            <div class="filter-group-left">
+                <button type="button" class="category-chip-btn active" data-category="All">
+                    Semua Produk <span class="count-tag" id="count-all">0</span>
+                </button>
+                <button type="button" class="category-chip-btn" data-category="Skincare">
+                    Skincare <span class="count-tag" id="count-skincare">0</span>
+                </button>
+                <button type="button" class="category-chip-btn" data-category="Makeup">
+                    Makeup <span class="count-tag" id="count-makeup">0</span>
+                </button>
+                <button type="button" class="category-chip-btn" data-category="Haircare">
+                    Haircare <span class="count-tag" id="count-haircare">0</span>
+                </button>
+                <button type="button" class="category-chip-btn" data-category="Bodycare">
+                    Bodycare <span class="count-tag" id="count-bodycare">0</span>
+                </button>
+            </div>
+
+            <div class="filter-group-right">
+                <input type="text" id="shop-search-input" class="search-shop-input" placeholder="Cari di katalog...">
+
+                <div class="price-slider-box">
+                    <span>Harga Maks:</span>
+                    <input type="range" id="price-range" min="30000" max="300000" step="10000" value="300000" oninput="updatePriceSlider(this.value)">
+                    <span id="price-slider-val">Rp 300.000</span>
+                </div>
+
+                <select id="shop-sort" class="sort-select" onchange="renderShopCatalog()">
+                    <option value="featured">Urutkan: Unggulan</option>
+                    <option value="rating">Penilaian Tertinggi</option>
+                    <option value="low">Harga: Termurah</option>
+                    <option value="high">Harga: Termahal</option>
+                    <option value="name">Nama: A ke Z</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- CATALOG GRID SECTION -->
+        <section class="shop-catalog-section">
+            <div class="catalog-status-header">
+                <span id="catalog-count-info">Memuat produk...</span>
+                <span><svg viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-0.2em"><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></svg> Gratis Retur dalam 7 Hari</span>
+            </div>
+
+            <div id="shop-product-grid" class="product-grid">
+                <!-- Products loaded dynamically -->
+            </div>
+
+            <div id="shop-empty-state" style="display:none; text-align:center; padding:80px 20px;">
+                <div style="font-size:48px; margin-bottom:12px;"><svg viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-0.2em"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M16 16l5 5"/></svg></div>
+                <h3 style="font-family:var(--font-serif); font-size:24px;">Tidak ada produk yang cocok</h3>
+                <p style="color:var(--text-secondary); margin-top:8px;">Coba hapus kata kunci atau ganti filter kategori.</p>
+                <button type="button" class="primary-cta" style="margin-top:20px;" onclick="resetShopFilters()">Atur Ulang Filter</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="site-footer"></footer>
+
+    <!-- SLIDE-OVER CART DRAWER -->
+    <div class="drawer-overlay" id="cart-drawer-overlay" onclick="if(event.target === this) toggleCartDrawer(false)">
+        <div class="cart-drawer">
+            <div class="drawer-header">
+                <h3>Keranjang Kamu</h3>
+                <button type="button" class="close-drawer-btn" onclick="toggleCartDrawer(false)">✕</button>
+            </div>
+
+            <div class="shipping-progress-container">
+                <div class="shipping-text" id="shipping-progress-text"></div>
+                <div class="shipping-progress-bar">
+                    <div class="shipping-progress-fill" id="shipping-progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="drawer-body">
+                <div class="cart-items-list" id="drawer-cart-list"></div>
+            </div>
+
+            <div class="drawer-footer">
+                <div class="promo-code-box">
+                    <input type="text" id="promo-input" placeholder="Kode promo">
+                    <button type="button" onclick="applyPromoCode()">Pakai</button>
+                </div>
+
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <strong id="drawer-subtotal">Rp0</strong>
+                </div>
+
+                <div class="summary-row total">
+                    <span>Total Bayar:</span>
+                    <strong id="drawer-grandtotal">Rp0</strong>
+                </div>
+
+                <button type="button" class="checkout-btn" onclick="checkoutCart()">
+                    Bayar Sekarang ➔
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- QUICK VIEW MODAL -->
+    <div class="modal-backdrop" id="quickview-modal" onclick="if(event.target === this) closeQuickView()">
+        <div class="quickview-card">
+            <button type="button" class="close-modal-btn" onclick="closeQuickView()">✕</button>
+            <div class="qv-img-container">
+                <img id="qv-image" src="" alt="Pratinjau produk">
+            </div>
+            <div class="qv-details">
+                <span class="qv-category" id="qv-category">KATEGORI</span>
+                <h2 class="qv-title" id="qv-title">Nama Produk</h2>
+                <div class="qv-price" id="qv-price">Rp0</div>
+                <p class="qv-desc" id="qv-desc">Deskripsi produk...</p>
+                <div class="qv-benefits" id="qv-benefits"></div>
+                
+                <button type="button" class="primary-cta" id="qv-add-cart-btn" style="margin-top:auto; width:100%;">
+                    <svg viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-0.2em"><path d="M2 3h3l3 12h10l3-8H6M9 20v.1M17 20v.1"/></svg> Tambah ke Keranjang
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEARCH MODAL -->
+    <div class="search-modal" id="search-modal">
+        <div class="search-header-container">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+                <span style="font-size:14px; font-weight:700; color:var(--brand); letter-spacing:1px;">CARI PRODUK</span>
+                <button type="button" class="close-drawer-btn" onclick="toggleSearchModal(false)">✕</button>
+            </div>
+            
+            <div class="search-input-wrapper">
+                <input type="text" id="search-input-field" placeholder="Cari skincare, makeup, haircare..." oninput="handleLiveSearch(this.value)">
+            </div>
+        </div>
+
+        <div class="search-results-area">
+            <div class="product-grid" id="search-results-grid"></div>
+        </div>
+    </div>
+
+</body>
+</html>

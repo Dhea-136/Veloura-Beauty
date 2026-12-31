@@ -1,0 +1,18 @@
+
+# Dependencies frontend
+node_modules/
+
+# Environment dan file rahasia
+.env
+.env.*
+
+# Build frontend
+dist/
+build/
+
+# File sistem
+.DS_Store
+Thumbs.db
+
+# File log
+*.log
